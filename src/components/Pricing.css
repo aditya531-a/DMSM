@@ -1,0 +1,149 @@
+/* ============================================
+   Pricing Section Styles
+   ============================================ */
+
+.pricing {
+  background: var(--bg-secondary);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  padding: 36px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-card.popular {
+  border-color: var(--accent-green);
+  transform: scale(1.05);
+}
+
+.pricing-card.popular::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+}
+
+.popular-badge {
+  position: absolute;
+  top: 12px;
+  right: -28px;
+  background: var(--accent-green);
+  color: #0a0a0f;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 32px;
+  transform: rotate(45deg);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pricing-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin: 0 auto 20px;
+}
+
+.pricing-plan-name {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.pricing-price {
+  margin-bottom: 24px;
+}
+
+.pricing-price .price-value {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 900;
+}
+
+.pricing-price .price-currency {
+  font-size: 1.2rem;
+  font-weight: 600;
+  vertical-align: super;
+}
+
+.pricing-price .price-period {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.pricing-features {
+  text-align: left;
+  margin-bottom: 28px;
+  flex: 1;
+}
+
+.pricing-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.pricing-features li .feature-icon {
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.pricing-features li .feature-icon.included {
+  color: var(--accent-green);
+}
+
+.pricing-features li .feature-icon.excluded {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.pricing-features li.excluded-feature {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.pricing-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .pricing-card.popular {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+}

@@ -1,0 +1,100 @@
+/* ============================================
+   Multivitamins Section Styles
+   ============================================ */
+
+.multivitamins {
+  background: var(--bg-primary);
+}
+
+.multivitamins-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.vitamin-card {
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.vitamin-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  opacity: 0.03;
+  transition: opacity var(--transition-base);
+}
+
+.vitamin-card:hover::after {
+  opacity: 0.06;
+}
+
+.vitamin-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.vitamin-name {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.vitamin-purpose {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.vitamin-benefits {
+  margin-bottom: 16px;
+}
+
+.vitamin-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  padding: 5px 0;
+}
+
+.vitamin-benefits li .check-icon {
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.vitamin-usage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 12px 0;
+  border-top: 1px solid var(--border-glass);
+  margin-bottom: 16px;
+}
+
+.vitamin-price {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+@media (max-width: 768px) {
+  .multivitamins-grid {
+    grid-template-columns: 1fr;
+  }
+}
